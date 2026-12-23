@@ -1,0 +1,35 @@
+name: Publish to npm
+
+# Publishes @prowlpay/node to npm when a GitHub Release is published.
+# Needs one repo secret: NPM_TOKEN -- an npm Automation token
+# (npmjs.com > Access Tokens > Generate New Token > Automation),
+# created by an owner of the npm "prowlpay" org. Automation tokens
+# bypass 2FA, so publishing from here never asks for a one-time code.
+#
+# To release: bump version in package.json, merge, then
+# repo > Releases > Draft a new release > tag vX.Y.Z > Publish.
+#
+# Alternative once the package exists: npm Trusted Publishing (OIDC) --
+# configure the publisher on npmjs.com, add `id-token: write` below and
+# drop NODE_AUTH_TOKEN. Token flow kept for first publish.
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm test
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
