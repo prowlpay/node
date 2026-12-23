@@ -1,6 +1,6 @@
 {
   "name": "@prowlpay/node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official Node.js client for the ProwlPay API",
   "type": "module",
   "main": "./index.js",
@@ -11,8 +11,27 @@
       "import": "./index.js"
     }
   },
-  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
   "license": "MIT",
-  "keywords": ["prowlpay", "payments", "mpesa", "sdk"]
+  "keywords": [
+    "prowlpay",
+    "payments",
+    "mpesa",
+    "sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prowlpay/node"
+  }
 }
